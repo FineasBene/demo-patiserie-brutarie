@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Casa Pâinii — Patiserie & Brutărie Artizanală Cluj-Napoca</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lato:wght@300;400;700&family=Sacramento&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #1e0e04;
+      --surface:   #2d1507;
+      --surface2:  #3a1d0a;
+      --accent:    #d4722a;
+      --gold:      #e8a838;
+      --cream:     #fdf3e3;
+      --light:     #fff8f0;
+      --text:      #f5e6d0;
+      --muted:     #b89b7a;
+      --radius:    12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ─── DEMO BANNER ─────────────────────────────────── */
+    #demo-banner {
+      background: linear-gradient(135deg, #1e3a5f, #2563eb);
+      color: white;
+      text-align: center;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-family: sans-serif;
+      position: sticky;
+      top: 0;
+      z-index: 99999;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    /* ─── NAV ─────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 45px;
+      left: 0; right: 0;
+      z-index: 1000;
+      padding: 18px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.4s, box-shadow 0.4s, padding 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(30, 14, 4, 0.97);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.5);
+      padding: 12px 5%;
+    }
+    .nav-logo {
+      font-family: 'Sacramento', cursive;
+      font-size: 2rem;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+    .nav-logo span {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 300;
+      color: var(--muted);
+      display: block;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-top: -6px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 300;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--accent);
+      color: white !important;
+      padding: 9px 22px;
+      border-radius: 50px;
+      font-weight: 700 !important;
+      transition: background 0.3s, transform 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--gold) !important; transform: scale(1.05); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 25px; height: 2px; background: var(--text); transition: 0.3s; }
+
+    /* ─── HERO ────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      padding: 140px 20px 80px;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 60%, rgba(212,114,42,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 30%, rgba(232,168,56,0.12) 0%, transparent 55%),
+        linear-gradient(160deg, #1e0e04 0%, #2d1507 50%, #1a0902 100%);
+      z-index: 0;
+    }
+    .hero-particles {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      width: 4px; height: 4px;
+      background: var(--gold);
+      border-radius: 50%;
+      opacity: 0;
+      animation: floatParticle linear infinite;
+    }
+    @keyframes floatParticle {
+      0%   { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10%  { opacity: 0.4; }
+      90%  { opacity: 0.1; }
+      100% { transform: translateY(-20px) rotate(720deg); opacity: 0; }
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 800px; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(232,168,56,0.15);
+      border: 1px solid rgba(232,168,56,0.35);
+      color: var(--gold);
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 7px 20px;
+      border-radius: 50px;
+      margin-bottom: 24px;
+      animation: fadeInDown 0.8s ease both;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--cream);
+      animation: fadeInUp 0.9s ease 0.2s both;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hero-sub {
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: var(--muted);
+      margin-top: 18px;
+      letter-spacing: 1px;
+      animation: fadeInUp 0.9s ease 0.4s both;
+    }
+    .hero-btns {
+      margin-top: 40px;
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeInUp 0.9s ease 0.6s both;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+      padding: 14px 36px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+      box-shadow: 0 4px 20px rgba(212,114,42,0.35);
+    }
+    .btn-primary:hover {
+      background: var(--gold);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(232,168,56,0.4);
+    }
+    .btn-outline {
+      border: 1px solid rgba(232,168,56,0.5);
+      color: var(--gold);
+      padding: 14px 36px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 400;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      transition: all 0.3s;
+    }
+    .btn-outline:hover {
+      background: rgba(232,168,56,0.1);
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    .hero-scroll span {
+      display: block;
+      width: 24px; height: 38px;
+      border: 2px solid rgba(232,168,56,0.4);
+      border-radius: 12px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .hero-scroll span::before {
+      content: '';
+      position: absolute;
+      top: 6px; left: 50%;
+      transform: translateX(-50%);
+      width: 4px; height: 8px;
+      background: var(--gold);
+      border-radius: 2px;
+      animation: scrollDot 2s ease-in-out infinite;
+    }
+    @keyframes scrollDot {
+      0%, 100% { top: 6px; opacity: 1; }
+      50% { top: 18px; opacity: 0.3; }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-8px); }
+    }
+
+    /* ─── SECTION BASE ────────────────────────────────── */
+    section { padding: 90px 5%; }
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--cream);
+      line-height: 1.2;
+    }
+    .section-title em { color: var(--gold); font-style: italic; }
+    .section-divider {
+      width: 60px; height: 2px;
+      background: linear-gradient(to right, var(--accent), var(--gold));
+      margin: 20px 0 40px;
+    }
+    .section-divider.center { margin: 20px auto 40px; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── DESPRE ──────────────────────────────────────── */
+    .despre {
+      background: var(--surface);
+    }
+    .despre-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+    .despre-img {
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      height: 480px;
+    }
+    .despre-img-main {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, #8b5e3c 0%, #d4722a 50%, #e8a838 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .despre-img-main p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.8);
+      letter-spacing: 2px;
+    }
+    .despre-img-badge {
+      position: absolute;
+      bottom: 24px; right: 24px;
+      background: var(--bg);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      text-align: center;
+    }
+    .despre-img-badge .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: var(--gold);
+      font-weight: 700;
+      display: block;
+    }
+    .despre-img-badge .lbl {
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .despre-text p {
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.85;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .despre-values {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 30px;
+    }
+    .value-item {
+      background: rgba(255,255,255,0.04);
+      border-left: 3px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 0 8px 8px 0;
+    }
+    .value-item strong {
+      display: block;
+      color: var(--cream);
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+    .value-item span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* ─── PRODUSE / MENIU ─────────────────────────────── */
+    .produse {
+      background: var(--bg);
+    }
+    .produse-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 50px;
+    }
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 50px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--muted);
+      padding: 10px 24px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      transition: all 0.3s;
+      font-family: 'Lato', sans-serif;
+    }
+    .tab-btn:hover, .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .product-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: 1px solid rgba(255,255,255,0.06);
+      position: relative;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+    }
+    .product-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(to right, var(--accent), var(--gold));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .product-card:hover::before { opacity: 1; }
+    .product-img {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-info {
+      padding: 20px;
+    }
+    .product-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--cream);
+      margin-bottom: 8px;
+    }
+    .product-info p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .product-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .product-price small {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 300;
+    }
+    .product-badge {
+      font-size: 0.7rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 50px;
+      background: rgba(212,114,42,0.15);
+      color: var(--accent);
+      border: 1px solid rgba(212,114,42,0.3);
+    }
+
+    /* ─── SPECIALITATE ────────────────────────────────── */
+    .specialitate {
+      background: var(--surface);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .specialitate::before {
+      content: '🌾';
+      position: absolute;
+      font-size: 15rem;
+      opacity: 0.04;
+      top: -20px;
+      left: -40px;
+      line-height: 1;
+    }
+    .specialitate::after {
+      content: '🌾';
+      position: absolute;
+      font-size: 15rem;
+      opacity: 0.04;
+      bottom: -20px;
+      right: -40px;
+      line-height: 1;
+      transform: scaleX(-1);
+    }
+    .specialitate-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .specialitate blockquote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.3rem, 3vw, 1.8rem);
+      color: var(--cream);
+      line-height: 1.6;
+      margin: 30px 0;
+      padding: 30px;
+      border-left: 4px solid var(--gold);
+      text-align: left;
+      background: rgba(255,255,255,0.03);
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+    .specialitate-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 50px;
+    }
+    .stat-item {
+      padding: 30px 20px;
+      background: rgba(255,255,255,0.04);
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .stat-item .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      color: var(--gold);
+      font-weight: 700;
+      display: block;
+    }
+    .stat-item .lbl {
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 6px;
+      display: block;
+    }
+
+    /* ─── ECHIPA ──────────────────────────────────────── */
+    .echipa {
+      background: var(--bg);
+    }
+    .echipa-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 50px;
+    }
+    .echipa-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .echipa-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      text-align: center;
+      padding-bottom: 30px;
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .echipa-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+    }
+    .echipa-avatar {
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      position: relative;
+    }
+    .echipa-avatar::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 60px;
+      background: linear-gradient(to top, var(--surface), transparent);
+    }
+    .echipa-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: var(--cream);
+      margin: 20px 20px 6px;
+    }
+    .echipa-card .rol {
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .echipa-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.65;
+      margin: 14px 24px 0;
+      font-weight: 300;
+    }
+
+    /* ─── GALERIE ─────────────────────────────────────── */
+    .galerie {
+      background: var(--surface);
+      padding: 90px 5%;
+    }
+    .galerie-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 50px;
+    }
+    .galerie-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 260px);
+      gap: 16px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .galerie-item {
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .galerie-item:hover { transform: scale(1.02); }
+    .galerie-item:nth-child(1) { grid-column: 1 / 3; }
+    .galerie-item:nth-child(4) { grid-column: 2 / 4; }
+    .galerie-fill {
+      width: 100%; height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .galerie-fill span {
+      font-size: 2.5rem;
+    }
+    .galerie-fill p {
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,0.75);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    /* ─── COMENZI / LIVRARE ───────────────────────────── */
+    .livrare {
+      background: var(--bg);
+    }
+    .livrare-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .livrare h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      color: var(--cream);
+      margin-bottom: 20px;
+    }
+    .livrare p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.8;
+      font-weight: 300;
+      margin-bottom: 30px;
+    }
+    .livrare-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .step {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+    .step-num {
+      width: 42px; height: 42px;
+      min-width: 42px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: white;
+    }
+    .step-info strong {
+      display: block;
+      color: var(--cream);
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+    }
+    .step-info span {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+    .comanda-form {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 36px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .comanda-form h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--cream);
+      margin-bottom: 24px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 12px 16px;
+      color: var(--text);
+      font-family: 'Lato', sans-serif;
+      font-size: 0.9rem;
+      transition: border-color 0.3s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+    }
+    .form-group select option { background: var(--surface); }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      color: white;
+      padding: 14px;
+      border: none;
+      border-radius: 50px;
+      font-family: 'Lato', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: opacity 0.3s, transform 0.2s;
+      box-shadow: 0 6px 20px rgba(212,114,42,0.4);
+    }
+    .btn-submit:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    /* ─── RECENZII ────────────────────────────────────── */
+    .recenzii {
+      background: var(--surface);
+      text-align: center;
+    }
+    .recenzii-header { max-width: 600px; margin: 0 auto 50px; }
+    .recenzii-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .review-card {
+      background: var(--bg);
+      border-radius: var(--radius);
+      padding: 30px;
+      text-align: left;
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+    }
+    .review-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .review-card::before {
+      content: '"';
+      position: absolute;
+      top: 10px; right: 20px;
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      color: rgba(232,168,56,0.1);
+      line-height: 1;
+    }
+    .stars { color: var(--gold); font-size: 1rem; margin-bottom: 14px; letter-spacing: 2px; }
+    .review-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.75;
+      font-style: italic;
+      font-weight: 300;
+    }
+    .reviewer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .reviewer-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+    .reviewer strong {
+      display: block;
+      color: var(--cream);
+      font-size: 0.9rem;
+    }
+    .reviewer span {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* ─── CONTACT ─────────────────────────────────────── */
+    .contact {
+      background: var(--bg);
+    }
+    .contact-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 60px;
+    }
+    .contact-info h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      color: var(--cream);
+      margin-bottom: 30px;
+    }
+    .contact-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+    .contact-icon {
+      width: 44px; height: 44px;
+      min-width: 44px;
+      background: rgba(212,114,42,0.15);
+      border: 1px solid rgba(212,114,42,0.3);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+    .contact-item strong {
+      display: block;
+      color: var(--cream);
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+    .contact-item span {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 300;
+    }
+    .program-table {
+      width: 100%;
+      margin-top: 30px;
+      border-collapse: collapse;
+    }
+    .program-table tr { border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .program-table td {
+      padding: 10px 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .program-table td:last-child { color: var(--cream); text-align: right; }
+    .program-table tr.azi td { color: var(--gold); font-weight: 700; }
+    .map-wrap {
+      border-radius: var(--radius);
+      overflow: hidden;
+      height: 100%;
+      min-height: 420px;
+    }
+    .map-wrap iframe { display: block; }
+
+    /* ─── FOOTER ──────────────────────────────────────── */
+    footer {
+      background: #0f0602;
+      padding: 60px 5% 30px;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 50px;
+    }
+    .footer-brand .logo {
+      font-family: 'Sacramento', cursive;
+      font-size: 2.2rem;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 14px;
+    }
+    .footer-brand p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+    .footer-col h4 {
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 300;
+      transition: color 0.3s;
+    }
+    .footer-col ul a:hover { color: var(--cream); }
+    .social-links {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .social-links a {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .social-links a:hover {
+      border-color: var(--accent);
+      background: rgba(212,114,42,0.15);
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-bottom p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 300;
+    }
+    .footer-bottom a { color: var(--gold); text-decoration: none; }
+
+    /* ─── ANIMATIONS ──────────────────────────────────── */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── SHIMMER ─────────────────────────────────────── */
+    .shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .shimmer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        105deg,
+        transparent 40%,
+        rgba(255,255,255,0.07) 50%,
+        transparent 60%
+      );
+      background-size: 200% 100%;
+      animation: shimmer 2.5s infinite;
+    }
+    @keyframes shimmer {
+      0%   { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* ─── RESPONSIVE ──────────────────────────────────── */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        background: rgba(30,14,4,0.98);
+        padding: 20px 5%;
+        gap: 16px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      }
+      .despre-inner,
+      .livrare-inner,
+      .contact-inner { grid-template-columns: 1fr; }
+      .galerie-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+      }
+      .galerie-item:nth-child(1),
+      .galerie-item:nth-child(4) { grid-column: auto; }
+      .specialitate-stats { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      section { padding: 60px 5%; }
+      .galerie-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .despre-values { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- DEMO BANNER -->
+<style>
+  @media (max-width: 600px) {
+    #demo-banner { padding: 8px 10px !important; font-size: 13px !important; }
+    #demo-banner .hide-on-mobile { display: none !important; }
+    #nav { top: 34px !important; }
+  }
+</style>
+<div id="demo-banner" style="
+  background: linear-gradient(135deg, #1e3a5f, #2563eb);
+  color: white;
+  text-align: center;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-family: sans-serif;
+  position: sticky;
+  top: 0;
+  z-index: 99999;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+">
+  🌐 <strong>Site demo</strong>
+  <span class="hide-on-mobile"> — Acesta este un exemplu de cum ar putea arăta site-ul afacerii dvs. &nbsp;|&nbsp; <span style="opacity:0.85;">Design personalizat · Livrat în 3-5 zile · Prețuri accesibile</span></span>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    Casa Pâinii
+    <span>Patiserie & Brutărie Artizanală</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#despre">Despre noi</a></li>
+    <li><a href="#produse">Produse</a></li>
+    <li><a href="#echipa">Echipă</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+    <li><a href="#recenzii">Recenzii</a></li>
+    <li><a href="#contact" class="nav-cta">Comandă</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-particles" id="heroParticles"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🌾 Artizanal din 2011 · Cluj-Napoca</div>
+    <h1>
+      Dulceața<br>
+      <em>pâinii proaspete</em><br>
+      în fiecare zi
+    </h1>
+    <p class="hero-sub">Coacem cu dragoste · Mâini pricepute · Ingrediente alese</p>
+    <div class="hero-btns">
+      <a href="#produse" class="btn-primary">Descoperă produsele</a>
+      <a href="#contact" class="btn-outline">Comandă acum</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span></span>
+  </div>
+</section>
+
+<!-- DESPRE NOI -->
+<section class="despre" id="despre">
+  <div class="despre-inner reveal">
+    <div class="despre-img">
+      <div class="despre-img-main shimmer">
+        <span>🍞</span>
+        <p>📷 Patiseria noastră</p>
+      </div>
+      <div class="despre-img-badge">
+        <span class="num">13+</span>
+        <span class="lbl">Ani de tradiție</span>
+      </div>
+    </div>
+    <div class="despre-text">
+      <p class="section-label">Povestea noastră</p>
+      <h2 class="section-title">
+        Brutărie de familie,<br>
+        <em>cu suflet clujean</em>
+      </h2>
+      <div class="section-divider"></div>
+      <p>
+        Casa Pâinii a luat naștere în 2011 din dorința familiei Stancu de a readuce în viața cotidiană aromele autentice ale brutăriei tradiționale — pâine coaptă pe vatră, cornuri cu unt și cozonaci după rețete vechi de trei generații.
+      </p>
+      <p>
+        Astăzi, cuptoarele noastre funcționează în fiecare dimineață din zori, pentru ca Cluj-Napoca să se trezească cu mirosul inconfundabil al pâinii proaspete. Folosim exclusiv făinuri măcinate local, levain natural și ingrediente fără conservanți.
+      </p>
+      <div class="despre-values">
+        <div class="value-item">
+          <strong>🌿 100% Natural</strong>
+          <span>Fără E-uri, fără conservanți</span>
+        </div>
+        <div class="value-item">
+          <strong>🕕 Copt zilnic</strong>
+          <span>Produse proaspete în fiecare dimineață</span>
+        </div>
+        <div class="value-item">
+          <strong>🌾 Ingrediente locale</strong>
+          <span>Colaborăm cu producători din jud. Cluj</span>
+        </div>
+        <div class="value-item">
+          <strong>👨‍🍳 Rețete tradiționale</strong>
+          <span>Transmise din generație în generație</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUSE -->
+<section class="produse" id="produse">
+  <div class="produse-header reveal">
+    <p class="section-label">Meniu complet</p>
+    <h2 class="section-title">Produsele <em>noastre</em></h2>
+    <div class="section-divider center"></div>
+    <p style="color:var(--muted);font-weight:300;font-size:0.95rem;line-height:1.7;">
+      Coace zi de zi, cu pasiune și măiestrie artizanală.
+    </p>
+  </div>
+
+  <div class="tabs reveal">
+    <button class="tab-btn active" onclick="switchTab('paine', this)">🍞 Pâine</button>
+    <button class="tab-btn" onclick="switchTab('patiserie', this)">🥐 Patiserie</button>
+    <button class="tab-btn" onclick="switchTab('prajituri', this)">🎂 Prăjituri</button>
+    <button class="tab-btn" onclick="switchTab('sarate', this)">🧀 Sărate</button>
+  </div>
+
+  <!-- PÂINE -->
+  <div class="tab-content active" id="tab-paine">
+    <div class="products-grid">
+      <div class="product-card reveal shimmer">
+        <div class="product-img" style="background:linear-gradient(135deg,#8b5e3c,#d4722a);">🍞</div>
+        <div class="product-info">
+          <h3>Pâine de Casă cu Vatră</h3>
+          <p>Pâine albă tradițională coaptă pe vatră din piatră, cu crustă crocantă și miez pufos. Rețetă autentică, 12h fermentare.</p>
+          <div class="product-footer">
+            <span class="product-price">12 <small>RON / 800g</small></span>
+            <span class="product-badge">Bestseller</span>
+          </div>
+        </div>
+      </div>
+      <div class="product-card reveal shimmer">
+        <div class="product-img" style="background:linear-gradient(135deg,#6b4226,#9c5e2b);">🌾</div>
+        <div class="product-info">
+          <h3>Pâine Integrală cu Semințe</h3>
+          <p>Combinație de făinuri integrală și secară, bogată în semințe de floarea-soarelui, in și susan.</p>
+          <div class="product-footer">
+            <span class="product-price">14 <small>RON / 900g</small></span>
+            <span class="product-badge">Sănătos</span>
+          </div>
+        </div>
+      </div>
+      <div class="product-card reveal shimmer">
+        <div class="product-img" style="background:linear-gradient(135deg,#5c3a1e,#8b5e3c);">🥖</div>
+        <div class="product-info">
+          <h3>Baguette Franceză</h3>
+          <p>Clasica bagheta franțuzească, crocantă la exterior și aerată în interior. Perfectă cu unt sau mezeluri.</p>
+          <div class="product-footer">
+            <span class="product-price">8 <small>RON / buc</small></span>
+            <span class="product-badge">Zilnic</span>
+          </div>
+        </div>
+      </div>
+      <div class="product-card reveal shimmer">
+        <div class="product-img" style="background:linear-gradient(135deg,#4a2810,#7a3d1c);">🌿</div>
+        <div class="product-info">
+          <h3>Pâine cu Levain Natural</h3>
+          <p>Fermentare 24h cu maia naturală. Ușor acrișoară, extraordinar de digerabilă, aromă profundă.</p>
+          <div class="product-footer">
+            <span class="product-price">16 <small>RON / 700g</small></span>
+            <span class="product-badge">Artizanal</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PATISERIE -->
+  <div class="tab-content" id="tab-patiserie">
+    <div class="products-grid">
+      <div class="product-card reveal shimmer">
+        <div class="product-img" style="background:linear-gradient(135deg,#c9a84c,#e8d07a);">🥐</div>
+        <div class="product-info">
+          <h3>Croissant cu Unt</h3>
+          <p>Croissant auriu, stratificat, cu unt franțuzesc 84% grăsime. Crocant la exterior, moale și delicat în interior.</p>
+          <div class="product-footer">
+            <span class="product-price">9 <small>RON / buc</small></span>
+            <span class="product-badge">Premium</span>
+          </div>
+        </div>
+      </div>
+      <div class="product-card reveal shimmer">
+        <div class="product-img" style="background:linear-gradient(135deg,#d4722a,#e8a838);">🥧</div>
+        <div class="product-info">
+          <h3>Plăcintă cu Brânză</h3>
+          <p>Aluat foietaj crocant umplut generos cu brânză de vaci proaspătă și stafide, rețetă tradițională ardeleană.</p>
+          <div class="product-footer">
+            <span class="product-price">7 <small>RON / buc</small></span>
+            <span class="product-badge">Tradițional</span>
+          </div>
+        </div>
+      </div>
+      <div class="product-card reveal shimmer">
+        <div class="product-img" style="background:linear-gradient(135deg,#a0522d,#cd853f);">🍩</div>
+        <div class="product-info">
+          <h3>Gogoși cu Gem</h3>
+          <p>Gogoși pufose prăjite în ulei curat, umplute cu gem de caise sau prune, pudrate cu zahăr vanilat.</p>
+          <div class="product-footer">
+            <span class="product-price">5 <small>RON / buc</small></span>
+            <span class="product-badge">Zilnic</span>
+          </div>
+        </div>
+      </div>
+      <div class="product-card reveal shimmer">
+        <div class="product-img" style="background:linear-gradient(135deg,#8b6914,#d4a017);">🥚</div>
+        <div class="product-info">
+          <h3>Cozonac Tradițional</h3>
+          <p>Cozonac pufos cu nucă și cacao, rețetă veche de 60 de ani. Disponibil întreg sau la felie. Perfect pentru weekend.</p>
+          <div class="product-footer">
+            <span class="product-price">65 <small>RON / 1kg</small></span>
+            <span class="product-badge">Specialitate</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRĂJITURI -->
+  <div class="tab-content" id="tab-prajituri">
+    <div class="products-grid">
+      <div class="product-card reveal shimmer">
+        <div class="product-img" style="background:linear-gradient(135deg,#7b1fa2,#e91e63);">🎂</div>
+        <div class="product-info">
+          <h3>Tort cu Fructe de Pădure</h3>
+          <p>Blat pufos de vanilie, cremă mascarpone, coulis de afine și fragi proaspete. Disponibil la porție sau întreg.</p>
+          <div class="product-footer">
+            <span class="product-price">22 <small>RON / felie</small></span>
+            <span class="product-badge">Premium</span>
+          </div>
+        </div>
+      </div>
+      <div class="product-card reveal shimmer">
+        <div class="product-img" style="background:linear-gradient(135deg,#3e2723,#795548);">🍫</div>
+        <div class="product-info">
+          <h3>Prăjitură Fondant Ciocolată</h3>
+          <p>Inimă fondantă de ciocolată belgiana 70%, blat umed de cacao și ganache cremos. Servit cald.</p>
+          <div class="product-footer">
+            <span class="product-price">18 <small>RON / porție</small></span>
+            <span class="product-badge">Bestseller</span>
+          </div>
+        </div>
+      </div>
+      <div class="product-card reveal shimmer">
+        <div class="product-img" style="background:linear-gradient(135deg,#f48fb1,#f06292);">🍓</div>
+        <div class="product-info">
+          <h3>Ecler cu Cremă Vanilie</h3>
+          <p>Aluat choux crocant, umplut cu cremă patisier de vanilie Bourbon, glazurat cu ciocolată albă.</p>
+          <div class="product-footer">
+            <span class="product-price">12 <small>RON / buc</small></span>
+            <span class="product-badge">Clasic</span>
+          </div>
+        </div>
+      </div>
+      <div class="product-card reveal shimmer">
+        <div class="product-img" style="background:linear-gradient(135deg,#fbc02d,#f57f17);">🍋</div>
+        <div class="product-info">
+          <h3>Tarte cu Lemon Curd</h3>
+          <p>Coajă de tarte crocantă, cremă acidulată de lămâie, bezea franțuzească arsă cu torja. Răcoritoare și fină.</p>
+          <div class="product-footer">
+            <span class="product-price">16 <small>RON / buc</small></span>
+            <span class="product-badge">Sezon</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SĂRATE -->
+  <div class="tab-content" id="tab-sarate">
+    <div class="products-grid">
+      <div class="product-card reveal shimmer">
+        <div class="product-img" style="background:linear-gradient(135deg,#546e7a,#78909c);">🧀</div>
+        <div class="product-info">
+          <h3>Cornulețe cu Brânză și Mărar</h3>
+          <p>Cornulețe fragede din aluat de brânză, cu telemea și mărar proaspăt. Ideale pentru micul dejun sau gustare.</p>
+          <div class="product-footer">
+            <span class="product-price">4 <small>RON / buc</small></span>
+            <span class="product-badge">Zilnic</span>
+          </div>
+        </div>
+      </div>
+      <div class="product-card reveal shimmer">
+        <div class="product-img" style="background:linear-gradient(135deg,#8d6e63,#a1887f);">🥪</div>
+        <div class="product-info">
+          <h3>Focaccia cu Rozmarin</h3>
+          <p>Focaccia italiană pufoasă cu rozmarin proaspăt, ulei de măsline extra virgin și sare de mare.</p>
+          <div class="product-footer">
+            <span class="product-price">18 <small>RON / 500g</small></span>
+            <span class="product-badge">Artizanal</span>
+          </div>
+        </div>
+      </div>
+      <div class="product-card reveal shimmer">
+        <div class="product-img" style="background:linear-gradient(135deg,#558b2f,#7cb342);">🌿</div>
+        <div class="product-info">
+          <h3>Tarte Sărate cu Legume</h3>
+          <p>Coajă de shortcrust, umplutură de ricotta, spanac, ardei caramelizat și parmezan. Veggie-friendly.</p>
+          <div class="product-footer">
+            <span class="product-price">20 <small>RON / buc</small></span>
+            <span class="product-badge">Veggie</span>
+          </div>
+        </div>
+      </div>
+      <div class="product-card reveal shimmer">
+        <div class="product-img" style="background:linear-gradient(135deg,#bf360c,#e64a19);">🌶️</div>
+        <div class="product-info">
+          <h3>Pizza Bianca cu Prosciutto</h3>
+          <p>Blat subțire coaptă pe piatră, cremă de mozzarella, prosciutto crudo și rucola proaspătă.</p>
+          <div class="product-footer">
+            <span class="product-price">32 <small>RON / buc</small></span>
+            <span class="product-badge">Nou</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALITATE / QUOTE -->
+<section class="specialitate">
+  <div class="specialitate-inner reveal">
+    <p class="section-label">Filosofia noastră</p>
+    <h2 class="section-title">Mâncare bună începe cu<br><em>ingrediente oneste</em></h2>
+    <div class="section-divider center"></div>
+    <blockquote>
+      „Pâinea nu este doar hrană — este un act de dragoste față de cei cărora le-o oferi.
+      La Casa Pâinii, fiecare franzolă are suflet, fiecare cornuleț spune o poveste.
+      Coacem pentru Cluj așa cum am coace pentru familia noastră."
+    </blockquote>
+    <p style="color:var(--muted);font-style:italic;font-size:0.9rem;">— Familie Stancu, fondatorii Casa Pâinii, din 2011</p>
+
+    <div class="specialitate-stats">
+      <div class="stat-item reveal">
+        <span class="num" data-target="120">0</span>
+        <span class="lbl">Produse coapte zilnic</span>
+      </div>
+      <div class="stat-item reveal">
+        <span class="num" data-target="3200">0</span>
+        <span class="lbl">Clienți fideli</span>
+      </div>
+      <div class="stat-item reveal">
+        <span class="num" data-target="13">0</span>
+        <span class="lbl">Ani de experiență</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ECHIPA -->
+<section class="echipa" id="echipa">
+  <div class="echipa-header reveal">
+    <p class="section-label">Oamenii noștri</p>
+    <h2 class="section-title">Echipa de <em>brutari</em></h2>
+    <div class="section-divider center"></div>
+  </div>
+  <div class="echipa-grid">
+    <div class="echipa-card reveal">
+      <div class="echipa-avatar" style="background:linear-gradient(135deg,#8b5e3c,#d4722a);">
+        👨‍🍳
+      </div>
+      <h3>Mihai Stancu</h3>
+      <p class="rol">Brutar Șef & Co-Fondator</p>
+      <p>Cu 20 de ani de experiență în brutărie, Mihai a studiat la École Ferrandi din Paris și a adus înapoi în Cluj secretele maeștrilor francezi. Pasiunea lui pentru levain natural este legendară.</p>
+    </div>
+    <div class="echipa-card reveal">
+      <div class="echipa-avatar" style="background:linear-gradient(135deg,#c9a84c,#e8a838);">
+        👩‍🍳
+      </div>
+      <h3>Ana-Maria Stancu</h3>
+      <p class="rol">Patiser & Co-Fondatoare</p>
+      <p>Ana-Maria este sufletul dulce al casei. A absolvit cursuri de patiserie la București și Viena, iar prăjiturile ei cu fructe de pădure au devenit deja renumite în Cluj.</p>
+    </div>
+    <div class="echipa-card reveal">
+      <div class="echipa-avatar" style="background:linear-gradient(135deg,#4a7c59,#6aaa82);">
+        👨‍🍳
+      </div>
+      <h3>Radu Moldovan</h3>
+      <p class="rol">Patiser Secund</p>
+      <p>Tânărul Radu s-a alăturat echipei în 2018 după stagii în Lyon și Praga. Specializat în produse fără gluten și alternative vegane, aduce creativitate și inovație în echipă.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section class="galerie" id="galerie">
+  <div class="galerie-header reveal">
+    <p class="section-label">Galerie foto</p>
+    <h2 class="section-title">Din <em>atelierul nostru</em></h2>
+    <div class="section-divider center"></div>
+  </div>
+  <div class="galerie-grid reveal">
+    <div class="galerie-item">
+      <div class="galerie-fill" style="background:linear-gradient(135deg,#8b5e3c,#d4722a);height:100%;">
+        <span>🍞</span>
+        <p>📷 Cuptoarele noastre</p>
+      </div>
+    </div>
+    <div class="galerie-item">
+      <div class="galerie-fill" style="background:linear-gradient(135deg,#c9a84c,#e8d07a);height:100%;">
+        <span>🥐</span>
+        <p>📷 Croissante proaspete</p>
+      </div>
+    </div>
+    <div class="galerie-item">
+      <div class="galerie-fill" style="background:linear-gradient(135deg,#7b1fa2,#e91e63);height:100%;">
+        <span>🎂</span>
+        <p>📷 Torturi de ocazie</p>
+      </div>
+    </div>
+    <div class="galerie-item">
+      <div class="galerie-fill" style="background:linear-gradient(135deg,#3e2723,#795548);height:100%;">
+        <span>☕</span>
+        <p>📷 Vitrina noastră</p>
+      </div>
+    </div>
+    <div class="galerie-item">
+      <div class="galerie-fill" style="background:linear-gradient(135deg,#1a237e,#283593);height:100%;">
+        <span>🌿</span>
+        <p>📷 Ingrediente naturale</p>
+      </div>
+    </div>
+    <div class="galerie-item">
+      <div class="galerie-fill" style="background:linear-gradient(135deg,#bf360c,#e64a19);height:100%;">
+        <span>👨‍🍳</span>
+        <p>📷 Echipa la lucru</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVRARE / COMENZI -->
+<section class="livrare" id="contact">
+  <div class="livrare-inner">
+    <div class="reveal">
+      <p class="section-label">Comandă online</p>
+      <h2>Produse proaspete,<br><em style="color:var(--gold);font-style:italic;">livrate la tine</em></h2>
+      <div class="section-divider"></div>
+      <p>
+        Comandă online și ridică personal din patiserie sau beneficiezi de livrare în Cluj-Napoca
+        în aceeași zi pentru comenzile plasate înainte de ora 12:00.
+      </p>
+      <div class="livrare-steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-info">
+            <strong>Alege produsele</strong>
+            <span>Răsfoiește meniul și selectează ce îți dorești</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-info">
+            <strong>Completează formularul</strong>
+            <span>Nume, telefon, adresă și ora preferată de livrare</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-info">
+            <strong>Confirmăm comanda</strong>
+            <span>Te sunăm în 30 minute pentru confirmare</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-info">
+            <strong>Livrare sau ridicare</strong>
+            <span>Produse proaspete, ambalate cu grijă</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="comanda-form reveal">
+      <h3>🧺 Plasează o comandă</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Prenume</label>
+          <input type="text" placeholder="ex. Maria" />
+        </div>
+        <div class="form-group">
+          <label>Telefon</label>
+          <input type="tel" placeholder="+40 7XX XXX XXX" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Adresă livrare (sau "ridicare personală")</label>
+        <input type="text" placeholder="ex. Str. Memorandumului 12, Cluj-Napoca" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Produse dorite</label>
+          <select>
+            <option value="">Selectează categoria</option>
+            <option>Pâine artizanală</option>
+            <option>Patiserie</option>
+            <option>Prăjituri / Torturi</option>
+            <option>Produse sărate</option>
+            <option>Comandă mixtă</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Ora preferată</label>
+          <select>
+            <option>08:00 - 10:00</option>
+            <option>10:00 - 12:00</option>
+            <option>12:00 - 14:00</option>
+            <option>14:00 - 17:00</option>
+            <option>Ridicare personală</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Detalii comandă</label>
+        <textarea placeholder="Specificații, cantități, ocazie specială, alergii alimentare..."></textarea>
+      </div>
+      <button class="btn-submit" type="button">Trimite comanda →</button>
+    </div>
+  </div>
+</section>
+
+<!-- RECENZII -->
+<section class="recenzii" id="recenzii">
+  <div class="recenzii-header reveal">
+    <p class="section-label">Ce spun clienții</p>
+    <h2 class="section-title">Recenzii <em>reale</em></h2>
+    <div class="section-divider center"></div>
+  </div>
+  <div class="recenzii-grid">
+    <div class="review-card reveal">
+      <div class="stars">★★★★★</div>
+      <p>„Cea mai bună pâine din Cluj, fără îndoială! Merg în fiecare dimineață înainte de muncă și croissantele sunt mereu proaspete și crocante. Parfumul din patiserie te cucerește instantaneu."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:linear-gradient(135deg,#e91e63,#9c27b0);">😊</div>
+        <div>
+          <strong>Ioana Popa</strong>
+          <span>Client fidel din 2015</span>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="stars">★★★★★</div>
+      <p>„Am comandat tortul de nuntă de la Casa Pâinii și a fost absolut superb! Ana-Maria a înțeles exact ce ne-am dorit și a creat ceva de basm. Toți invitații au cerut rețeta!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:linear-gradient(135deg,#2196f3,#03a9f4);">😄</div>
+        <div>
+          <strong>Vlad & Cristina Muntean</strong>
+          <span>Nuntași mulțumiți</span>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="stars">★★★★★</div>
+      <p>„Lucrez în zona Memorandumului și mă opresc zilnic la cozonacul cu nucă. Este exact ca cel al bunicii mele — pufos, aromat și cu o umplutură generoasă. Respect pentru această patiserie!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:linear-gradient(135deg,#4caf50,#8bc34a);">🙂</div>
+        <div>
+          <strong>Andrei Cristea</strong>
+          <span>Client zilnic</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT + MAP -->
+<section class="contact">
+  <div class="contact-inner">
+    <div class="reveal">
+      <p class="section-label">Găsește-ne</p>
+      <h2 class="contact-info" style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.4rem);color:var(--cream);margin-bottom:30px;">
+        Contact &amp; <em style="color:var(--gold);font-style:italic;">Program</em>
+      </h2>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <strong>Adresă</strong>
+          <span>Str. Memorandumului 18, Cluj-Napoca, 400116</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <strong>Telefon</strong>
+          <span>+40 742 318 452</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <strong>Email</strong>
+          <span>contact@casapainii.ro</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🌐</div>
+        <div>
+          <strong>Social media</strong>
+          <span>@CasaPainiiCluj</span>
+        </div>
+      </div>
+      <table class="program-table">
+        <tr class="azi">
+          <td>Luni — Vineri</td>
+          <td>06:30 — 20:00</td>
+        </tr>
+        <tr>
+          <td>Sâmbătă</td>
+          <td>07:00 — 18:00</td>
+        </tr>
+        <tr>
+          <td>Duminică</td>
+          <td>08:00 — 14:00</td>
+        </tr>
+        <tr>
+          <td>Sărbători legale</td>
+          <td style="color:var(--accent);">Program redus</td>
+        </tr>
+      </table>
+    </div>
+    <div class="map-wrap reveal">
+      <iframe
+        src="https://www.google.com/maps?q=46.7712,23.6236&z=15&output=embed"
+        width="100%" height="100%" style="border:0;border-radius:12px;min-height:420px;"
+        allowfullscreen="" loading="lazy">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="logo">Casa Pâinii</span>
+        <p>Patiserie & Brutărie Artizanală din inima Clujului. Coacem cu dragoste din 2011, folosind rețete tradiționale și ingrediente naturale locale.</p>
+        <div class="social-links">
+          <a href="#" title="Facebook">📘</a>
+          <a href="#" title="Instagram">📸</a>
+          <a href="#" title="TikTok">🎵</a>
+          <a href="#" title="Google Maps">🗺️</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Produse</h4>
+        <ul>
+          <li><a href="#produse">Pâine artizanală</a></li>
+          <li><a href="#produse">Patiserie</a></li>
+          <li><a href="#produse">Prăjituri</a></li>
+          <li><a href="#produse">Produse sărate</a></li>
+          <li><a href="#produse">Torturi la comandă</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Informații</h4>
+        <ul>
+          <li><a href="#despre">Despre noi</a></li>
+          <li><a href="#echipa">Echipa</a></li>
+          <li><a href="#galerie">Galerie</a></li>
+          <li><a href="#recenzii">Recenzii</a></li>
+          <li><a href="#contact">Livrare</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+40742318452">+40 742 318 452</a></li>
+          <li><a href="mailto:contact@casapainii.ro">contact@casapainii.ro</a></li>
+          <li><a href="#">Str. Memorandumului 18</a></li>
+          <li><a href="#">Cluj-Napoca, 400116</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Casa Pâinii Cluj. Toate drepturile rezervate.</p>
+      <p>🌐 <a href="#">Site demo</a> — Business fictiv creat în scop demonstrativ</p>
+    </div>
+  </div>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+  // Nav scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Hamburger
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+
+  // Smooth close nav on link click
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+
+  // Tabs
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+    // re-trigger reveals in active tab
+    document.querySelectorAll('#tab-' + id + ' .reveal').forEach(el => {
+      el.classList.remove('visible');
+      setTimeout(() => el.classList.add('visible'), 50);
+    });
+  }
+
+  // Scroll reveal (IntersectionObserver)
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // Counter animation
+  function animateCounter(el) {
+    const target = parseInt(el.dataset.target);
+    const duration = 1800;
+    const step = target / (duration / 16);
+    let current = 0;
+    const timer = setInterval(() => {
+      current += step;
+      if (current >= target) {
+        current = target;
+        clearInterval(timer);
+      }
+      el.textContent = Math.floor(current).toLocaleString('ro-RO');
+      if (target > 100) el.textContent += '+';
+    }, 16);
+  }
+
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !entry.target.dataset.animated) {
+        entry.target.dataset.animated = 'true';
+        animateCounter(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('[data-target]').forEach(el => counterObserver.observe(el));
+
+  // Hero particles
+  const particlesContainer = document.getElementById('heroParticles');
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.width = p.style.height = (Math.random() * 4 + 2) + 'px';
+    p.style.animationDuration = (Math.random() * 12 + 8) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    particlesContainer.appendChild(p);
+  }
+</script>
+
+</body>
+</html>
